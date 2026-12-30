@@ -14,23 +14,27 @@
 <body>
     <audio src="" id="audio-host"></audio>
     <div class="central-panel">
-        <column style="width: 70%;" id="left-col">
+        <column style="width: 100%;" id="left-col">
             <div class="controls">
                 <div class="control-buttons">
                     <button id="play" class="audio-button"><i class="fa-solid fa-play"></i></button>
                     <button id="pause" class="audio-button"><i class="fa-solid fa-pause"></i></button>
                     <button id="restart" class="audio-button"><i class="fa-solid fa-arrows-rotate"></i></button>
                     <button id="download-records" class="file-button"><i class="fa-solid fa-floppy-disk"></i></button>
-                    <button id="upload-records" class="file-button"><i class="fa-solid fa-cloud-arrow-up"></i></button>
+                    <!--<button id="upload-records" class="file-button"><i class="fa-solid fa-cloud-arrow-up"></i></button>-->
                     <input type='file' id="session-records-input" hidden/>
-                    <button id="upload-audio" class="file-button"><i class="fa-solid fa-file-audio"></i></button>
+                    <button id="upload-audio" class="file-button"><i class="fa-solid fa-cloud-arrow-up"></i></button>
                     <input type='file' id="audio-input" hidden/>
                     <button id="time-readout" enabled="false"><a id="currentTime">0:00</a><a id="length"></a></button>
                 </div>
             </div>
-            <div class="transcript"></div>
+            <div class="transcript">
+                <div class="upload-blank-area">
+                    <div class="upload-flag">Upload Audio <i class="fa-solid fa-upload"></i></div>
+                </div>
+            </div>
         </column>
-        <column style="width: 30%;" id="right-col">
+        <column style="display: none;" id="right-col">
             <div class="suggested-quotes" id="quotes">
                 <p class="quote-header quotes-on" style="display: block;"><i class="fa-solid fa-square-caret-right"></i> <b>View Suggested Quotes</b></p>
                 <p class="quote-header quotes-off" style="display: none;"><i class="fa-solid fa-square-caret-down"></i> <b>Hide Suggested Quotes</b></p>

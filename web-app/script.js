@@ -58,8 +58,6 @@ function toMinutes(duration) {
 }
 
 function loadFromRecords(records) {
-    console.log(records)
-
     $('.transcript').html('')
     var comments = document.querySelector('.comments');
     var transcript = document.querySelector('.transcript');
@@ -221,7 +219,6 @@ function disappearRight(selector) {
 
 
 $(function() {
-
     
     var comments = document.querySelector('.comments');
     var audioElement = document.getElementById('audio-host')
@@ -250,10 +247,6 @@ $(function() {
     $('#restart').click(function() {
         audioElement.currentTime = 0;
     });
-
-
-
-
 
     $('#upload-records').on('click', function() {
         $('#session-records-input').click()
@@ -286,6 +279,10 @@ $(function() {
         $('#audio-input').click()
     })
 
+    $('.upload-blank-area').on('click', function() {
+        $('#audio-input').click()
+    })
+
 	$('#audio-input').on('change', async function(e) {
         $('#upload-audio>.fa-solid').attr('class', 'fa-solid fa-spinner')
         var file = e.target.files[0]
@@ -295,7 +292,6 @@ $(function() {
         data.append('file', file)
         data.append('user', 'hubot')
 
-        $('.transcript').slideUp(0)
         $('.central-panel').css('display', 'block')
         $('.control-buttons').animate({
             opacity: 1
@@ -307,10 +303,14 @@ $(function() {
         })
 
         const r = await response.json();
-        $('#upload-audio>.fa-solid').attr('class', 'fa-solid fa-file-audio')
+        $('#upload-audio>.fa-solid').attr('class', "fa-solid fa-cloud-arrow-up")
         $('.suggested-quotes').css('opacity', 1)
+        $('.upload-blank-area').css('opacity', 0)
         global_records['transcript']['segments'] = r['transcript']['segments']
-        loadFromRecords(r)
+        setTimeout(function() {
+            $('.transcript').slideUp(0)
+            loadFromRecords(r)
+        }, 200);
     })
 
     var textEnterActive = false;
@@ -374,7 +374,7 @@ $(function() {
 
         $('#download-records').on('click', function() {
             $("<a />", {
-                "download": 'transcript.json'.replace('.json', '_annotated.json'),
+                "download": 'transcript.json',
                 "href" : "data:application/json," + encodeURIComponent(JSON.stringify(global_records))
               }).appendTo("body")
               .click(function() {
@@ -382,6 +382,16 @@ $(function() {
               })[0].click()
         }) 
     });
+
+    $('#download-records').on('click', function() {
+        $("<a />", {
+            "download": 'transcript.json',
+            "href" : "data:application/json," + encodeURIComponent(JSON.stringify(global_records))
+            }).appendTo("body")
+            .click(function() {
+                $(this).remove()
+            })[0].click()
+    }) 
 
     $('#intro-upload-button').on('click', function() {
         disappear('.intro-panel')
@@ -398,8 +408,5 @@ $(function() {
           }, 0);
         
     })
-
-    
-
 
 })
