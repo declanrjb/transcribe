@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<head>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(function() {
+            var params = new URLSearchParams(window.location);
+            var hash_params = new URLSearchParams(params.get('hash'))
+            var transcript = JSON.parse(hash_params.get('#state'))
+            params = new URLSearchParams(params.get('href'))
+            var access_token = params.get('access_token')
+
+            var file = new Blob([transcript['fileContent']], {type: 'text/markdown'});
+            var metadata = {
+                'name': transcript['filename'], // Filename at Google Drive
+                'mimeType': 'application/vnd.google-apps.document', // mimeType at Google Drive
+            };
+
+            var form = new FormData();
+            form.append('metadata', new Blob([JSON.stringify(metadata)], {type: 'application/json'}));
+            form.append('file', file);
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('post', 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id');
+            xhr.setRequestHeader('Authorization', 'Bearer ' + access_token);
+            xhr.responseType = 'json';
+            xhr.onload = () => {
+                window.location.href = 'https://docs.google.com/document/d/' + xhr.response.id
+            };
+            xhr.send(form);
+        })
+    </script>
+</head>
+<body>
+    <p>Please wait</p>
+</body>
