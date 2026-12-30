@@ -78,7 +78,7 @@ def transcribe():
         """
 
     response = client.responses.create(
-        model="gpt-4.1-nano",
+        model="gpt-5.4-mini-2026-03-17",
         input=prompt
     )
 
