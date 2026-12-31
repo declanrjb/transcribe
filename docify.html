@@ -2,6 +2,7 @@
 <head>
     <title>Stenoscript</title>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://kit.fontawesome.com/bb1d08a9b2.js" crossorigin="anonymous"></script>
     <script>
         $(function() {
             var params = new URLSearchParams(window.location);
@@ -30,7 +31,33 @@
             xhr.send(form);
         })
     </script>
+    <style>
+        .loading-flag {
+            text-align: center;
+            text-transform: uppercase;
+            color: grey;
+            font-weight: bold;
+            font-size: 1.5em;
+            margin-top: 100px;
+        }
+
+        @keyframes spin {
+            from {
+                transform:rotate(0deg);
+            }
+            to {
+                transform:rotate(360deg);
+            }
+        }
+
+        .fa-spinner {
+            animation-name: spin;
+            animation-duration: 2500ms;
+            animation-iteration-count: infinite;
+            animation-timing-function: linear; 
+        }
+    </style>
 </head>
 <body>
-    <p>Please wait</p>
+    <p class="loading-flag">Please wait <i class="fa-solid fa-spinner"></i></p>
 </body>
