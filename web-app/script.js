@@ -240,7 +240,7 @@ function oauthSignIn() {
 
   // Parameters to pass to OAuth 2.0 endpoint.
   var params = {'client_id': '219232103323-u5o0vpn56t06467bvu91ai50h1p2oqc3.apps.googleusercontent.com',
-                'redirect_uri': 'http://localhost:5501/docify.html',
+                'redirect_uri': 'https://stenoscript.net/docify.html',
                 'response_type': 'token',
                 'scope': 'https://www.googleapis.com/auth/drive.file',
                 'include_granted_scopes': 'true',
@@ -454,6 +454,7 @@ $(function() {
     })
 
     $('#send-to-docs').on('click', function() {
+        console.log('google docs button clicked')
         oauthSignIn()
     })
 
