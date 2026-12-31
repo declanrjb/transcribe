@@ -1,5 +1,3 @@
-var audio_file = 'kate-rich.m4a'
-var generated_transcript = 'kate-sample_transcript.json'
 var global_records = {
     'notes': [],
     'speakers': {},
@@ -216,10 +214,54 @@ function disappearRight(selector) {
       }, 1500);
 }
 
+/*
+ * Create form to request access token from Google's OAuth 2.0 server.
+ */
+function oauthSignIn() {
+  // Google's OAuth 2.0 endpoint for requesting an access token
+  var oauth2Endpoint = 'https://accounts.google.com/o/oauth2/v2/auth';
 
+  // Create <form> element to submit parameters to OAuth 2.0 endpoint.
+  var form = document.createElement('form');
+  form.setAttribute('method', 'GET'); // Send as a GET request.
+  form.setAttribute('action', oauth2Endpoint);
+
+  var fileContent = ''
+
+    $.each(global_records['transcript']['segments'], function(index, segment) {
+        var segment_text = '**' + segment['speaker_id'].replace('_', ' ').toUpperCase() + '**\n\n' + segment['text'] + '\n\n'
+        fileContent += segment_text
+    })
+
+   var transcript = {
+    'filename': $('.control-buttons').attr('filename') + ' - Transcript',
+    'fileContent': fileContent
+   }
+
+  // Parameters to pass to OAuth 2.0 endpoint.
+  var params = {'client_id': '219232103323-u5o0vpn56t06467bvu91ai50h1p2oqc3.apps.googleusercontent.com',
+                'redirect_uri': 'http://localhost:5501/docify.html',
+                'response_type': 'token',
+                'scope': 'https://www.googleapis.com/auth/drive.file',
+                'include_granted_scopes': 'true',
+                'state': JSON.stringify(transcript)
+            };
+
+  // Add form parameters as hidden input values.
+  for (var p in params) {
+    var input = document.createElement('input');
+    input.setAttribute('type', 'hidden');
+    input.setAttribute('name', p);
+    input.setAttribute('value', params[p]);
+    form.appendChild(input);
+  }
+
+  // Add form to page and submit it to open the OAuth 2.0 endpoint.
+  document.body.appendChild(form);
+  form.submit();
+}
 
 $(function() {
-    
     var comments = document.querySelector('.comments');
     var audioElement = document.getElementById('audio-host')
     
@@ -286,6 +328,8 @@ $(function() {
 	$('#audio-input').on('change', async function(e) {
         $('#upload-audio>.fa-solid').attr('class', 'fa-solid fa-spinner')
         var file = e.target.files[0]
+        
+        $('.control-buttons').attr('filename', file.name)
 
         $('#audio-host').attr('src', URL.createObjectURL(file))
         var data = new FormData()
@@ -407,6 +451,10 @@ $(function() {
             $('#session-records-input').click()
           }, 0);
         
+    })
+
+    $('#send-to-docs').on('click', function() {
+        oauthSignIn()
     })
 
 })
